@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-table-green: #1a5c2a;
+  --color-table-dark: #0f3d1a;
+  --color-gold: #d4a843;
+  --color-gold-light: #e8c96a;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
