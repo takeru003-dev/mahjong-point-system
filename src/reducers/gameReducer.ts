@@ -1,4 +1,4 @@
-import type { GameState, GameAction, GameSnapshot, Player } from '../types/game';
+import type { GameState, GameAction, GameSnapshot } from '../types/game';
 import { getDrawPayments } from '../utils/pointCalculation';
 import {
   advanceRoundDealerWin,
