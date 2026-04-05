@@ -1,10 +1,30 @@
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../../hooks/useGameReducer';
 import { getRoundLabel } from '../../types/game';
+import { saveRecord } from '../../utils/gameRecordStorage';
+import { HistoryScreen } from './HistoryScreen';
 
 export function ResultScreen() {
   const { state, dispatch } = useGame();
+  const [showHistory, setShowHistory] = useState(false);
+  const savedRef = useRef(false);
 
   const sorted = [...state.players].sort((a, b) => b.score - a.score);
+
+  useEffect(() => {
+    if (savedRef.current) return;
+    savedRef.current = true;
+
+    saveRecord({
+      id: crypto.randomUUID(),
+      date: new Date().toISOString(),
+      players: sorted.map((player, i) => ({
+        name: player.name,
+        score: player.score,
+        rank: i + 1,
+      })),
+    });
+  }, [sorted]);
 
   const rankLabels = ['1st', '2nd', '3rd', '4th'];
   const rankColors = ['text-yellow-400', 'text-gray-300', 'text-amber-600', 'text-gray-500'];
@@ -44,7 +64,15 @@ export function ResultScreen() {
         >
           メンバーを変更する
         </button>
+        <button
+          onClick={() => setShowHistory(true)}
+          className="w-full px-8 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-bold text-lg transition-colors"
+        >
+          対戦履歴
+        </button>
       </div>
+
+      {showHistory && <HistoryScreen onClose={() => setShowHistory(false)} />}
     </div>
   );
 }

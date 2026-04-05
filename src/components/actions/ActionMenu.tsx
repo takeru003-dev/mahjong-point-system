@@ -18,7 +18,7 @@ export function ActionMenu({ onRon, onTsumo, onDraw, onRiichi, onUndo, canUndo }
         <button
           onClick={onUndo}
           disabled={!canUndo}
-          className="px-3 py-2 text-sm rounded-lg bg-gray-700 hover:bg-gray-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="px-4 py-3 text-base rounded-lg bg-gray-700 hover:bg-gray-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           戻す
         </button>
@@ -31,7 +31,7 @@ function ActionButton({ label, color, onClick }: { label: string; color: string;
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-2 text-sm font-bold rounded-lg ${color} transition-colors`}
+      className={`px-5 py-3 text-base font-bold rounded-lg ${color} transition-colors`}
     >
       {label}
     </button>

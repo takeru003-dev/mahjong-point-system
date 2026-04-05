@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useGame } from '../../hooks/useGameReducer';
+import { HistoryScreen } from './HistoryScreen';
 
 export function StartScreen() {
   const { dispatch } = useGame();
   const [names, setNames] = useState(['', '', '', '']);
+  const [showHistory, setShowHistory] = useState(false);
 
   const updateName = (index: number, value: string) => {
     setNames(prev => {
@@ -45,13 +47,23 @@ export function StartScreen() {
         ))}
       </div>
 
-      <button
-        onClick={handleStart}
-        disabled={!canStart}
-        className="mt-8 px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg font-bold text-lg transition-colors"
-      >
-        ゲーム開始
-      </button>
+      <div className="mt-8 flex flex-col gap-3 w-full max-w-xs">
+        <button
+          onClick={handleStart}
+          disabled={!canStart}
+          className="w-full px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg font-bold text-lg transition-colors"
+        >
+          ゲーム開始
+        </button>
+        <button
+          onClick={() => setShowHistory(true)}
+          className="w-full px-8 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-bold text-lg transition-colors"
+        >
+          対戦履歴
+        </button>
+      </div>
+
+      {showHistory && <HistoryScreen onClose={() => setShowHistory(false)} />}
     </div>
   );
 }

@@ -10,6 +10,7 @@ interface TableLayoutProps {
 // dealerIndex=0 の場合: 0番が東家
 export function TableLayout({ state }: TableLayoutProps) {
   const { players, round } = state;
+  const topScore = Math.max(...players.map(p => p.score));
 
   return (
     <div className="w-full flex-1 grid grid-cols-[3rem_1fr_3rem] grid-rows-[4rem_1fr_4rem] min-h-0">
@@ -21,6 +22,7 @@ export function TableLayout({ state }: TableLayoutProps) {
           playerIndex={2}
           dealerIndex={round.dealerIndex}
           position="top"
+          topScore={topScore}
         />
       </div>
 
@@ -32,6 +34,7 @@ export function TableLayout({ state }: TableLayoutProps) {
           playerIndex={3}
           dealerIndex={round.dealerIndex}
           position="left"
+          topScore={topScore}
         />
       </div>
 
@@ -48,6 +51,7 @@ export function TableLayout({ state }: TableLayoutProps) {
           playerIndex={1}
           dealerIndex={round.dealerIndex}
           position="right"
+          topScore={topScore}
         />
       </div>
 
@@ -59,6 +63,7 @@ export function TableLayout({ state }: TableLayoutProps) {
           playerIndex={0}
           dealerIndex={round.dealerIndex}
           position="bottom"
+          topScore={topScore}
         />
       </div>
     </div>
