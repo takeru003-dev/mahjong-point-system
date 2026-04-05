@@ -30,9 +30,9 @@ export function PlayerSeat({ name, score, playerIndex, dealerIndex, position }: 
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${dealer ? 'bg-red-600 text-white' : 'bg-gray-700 text-gray-300'}`}>
             {WIND_LABELS[wind]}
           </span>
-          <span className="text-sm font-medium text-gray-300 max-w-[5rem] truncate">{name}</span>
+          <span className="text-base font-medium text-gray-300 max-w-[5rem] truncate">{name}</span>
         </div>
-        <span className={`text-xl font-bold tabular-nums ${score < 0 ? 'text-red-400' : 'text-white'}`}>
+        <span className={`text-2xl font-bold tabular-nums ${score < 0 ? 'text-red-400' : 'text-white'}`}>
           {score.toLocaleString()}
         </span>
       </div>
