@@ -33,6 +33,7 @@ export const initialGameState: GameState = {
     roundNumber: 1,
     honba: 0,
     riichiDeposit: 0,
+    riichiPlayers: [],
     dealerIndex: 0,
   },
   history: [],
@@ -55,6 +56,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           roundNumber: 1,
           honba: 0,
           riichiDeposit: 0,
+          riichiPlayers: [],
           dealerIndex: 0,
         },
         history: [],
@@ -180,6 +182,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         round: {
           ...state.round,
           riichiDeposit: state.round.riichiDeposit + 1,
+          riichiPlayers: [...state.round.riichiPlayers, action.playerId],
         },
         history: [...state.history, hist],
       };

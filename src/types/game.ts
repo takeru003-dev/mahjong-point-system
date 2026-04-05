@@ -21,6 +21,7 @@ export interface Round {
   roundNumber: number; // 1-4
   honba: number;
   riichiDeposit: number;
+  riichiPlayers: number[];
   dealerIndex: number; // 0-3
 }
 

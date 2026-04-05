@@ -12,6 +12,7 @@ export function advanceRoundDealerWin(current: Round): RoundAdvanceResult {
       ...current,
       honba: current.honba + 1,
       riichiDeposit: 0,
+      riichiPlayers: [],
     },
     gameOver: false,
   };
@@ -24,7 +25,7 @@ export function advanceRoundNonDealerWin(current: Round): RoundAdvanceResult {
   // 南4局で親以外があがり → 終了
   if (current.roundWind === 'south' && current.roundNumber === 4) {
     return {
-      newRound: { ...current, riichiDeposit: 0 },
+      newRound: { ...current, riichiDeposit: 0, riichiPlayers: [] },
       gameOver: true,
     };
   }
@@ -46,6 +47,7 @@ export function advanceRoundNonDealerWin(current: Round): RoundAdvanceResult {
       roundNumber: nextRoundNumber,
       honba: 0,
       riichiDeposit: 0,
+      riichiPlayers: [],
       dealerIndex: nextDealer,
     },
     gameOver: false,
@@ -60,6 +62,7 @@ export function advanceRoundDraw(current: Round, dealerTenpai: boolean): RoundAd
       newRound: {
         ...current,
         honba: current.honba + 1,
+        riichiPlayers: [],
         // 供託リーチ棒はそのまま
       },
       gameOver: false,
@@ -93,6 +96,7 @@ export function advanceRoundDraw(current: Round, dealerTenpai: boolean): RoundAd
       roundNumber: nextRoundNumber,
       honba: current.honba + 1,
       riichiDeposit: current.riichiDeposit,
+      riichiPlayers: [],
       dealerIndex: nextDealer,
     },
     gameOver: false,
